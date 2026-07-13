@@ -1,0 +1,6 @@
+# NextCollege AI
+
+> AI-powered college counselor for Indian students (MHT CET, JEE Main, DSE Diploma) — Dream, Moderate, Safe recommendations with downloadable PDF reports.
+
+## Pages
+- [Home](/): Product overview, features, and how it works

@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /auth
+Disallow: /dashboard
+Disallow: /chat
+Disallow: /results
+Disallow: /colleges
+Disallow: /favorites
+Disallow: /history
+Disallow: /admin
+Disallow: /compare
