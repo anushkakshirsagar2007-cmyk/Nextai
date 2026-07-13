@@ -16,8 +16,21 @@ function createSupabaseFetch(supabaseKey: string): typeof fetch {
       typeof Request !== 'undefined' && input instanceof Request ? input.headers : undefined,
     );
 
+    function safeSetHeader(headers: Headers, key: string, value: unknown) {
+      if (value == null) return;
+      let normalized = value;
+      if (Array.isArray(value)) normalized = value.map(String).join(', ');
+      const headerValue = String(normalized).replace(/\r|\n/g, ' ').trim();
+      if (!headerValue) return;
+      try {
+        headers.set(key, headerValue);
+      } catch (err) {
+        console.warn('[Supabase] Skipping invalid header', key, headerValue, err);
+      }
+    }
+
     if (init?.headers) {
-      new Headers(init.headers).forEach((value, key) => headers.set(key, value));
+      new Headers(init.headers).forEach((value, key) => safeSetHeader(headers, key, value));
     }
 
     // New Supabase API keys are opaque strings, not bearer JWTs.
@@ -25,7 +38,7 @@ function createSupabaseFetch(supabaseKey: string): typeof fetch {
       headers.delete('Authorization');
     }
 
-    headers.set('apikey', supabaseKey);
+    safeSetHeader(headers, 'apikey', supabaseKey);
     return fetch(input, { ...init, headers });
   };
 }

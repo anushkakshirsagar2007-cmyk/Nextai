@@ -1,0 +1,8 @@
+node_modules
+/.output
+.env
+.wrangler
+.env.local
+package-lock.json
+dist
+.cache
